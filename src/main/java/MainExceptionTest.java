@@ -1,0 +1,59 @@
+import java.util.ArrayList;
+
+public class MainExceptionTest {
+    public static void main(String[] args) {//method
+        int a = 6, b = 0, index = 0, index1 = 3;
+        String s = null, s1 = "Hello", s2 = "23a";
+        int[] ar = {1, 2, 3};
+        ArrayList<Integer> list = new ArrayList<>();//empti-pustoj sejchas
+        list.add(3);
+        list.add(2);
+
+        try {
+            int c = a / b;
+            //ArithmeticException
+            System.out.println("c = " + c);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());// chto proizoshlo
+            e.printStackTrace();//dopolnitelno gde oschibka i ot sistemy pokazyvaet, no ne ronjaet systemu
+        }
+        try {
+            char sym = s.charAt(1);
+            //NullPointerException
+            System.out.println(sym);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            char sym = s1.charAt(-1);
+            //StringIndexOutOfBoundsException
+            System.out.println(sym);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            int res = ar[4];
+            //ArrayIndexOutOfBoundsException
+            System.out.println("result = " + res);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            int res = Integer.parseInt(s2);
+//NumberFormatException s2 = "23a"
+            System.out.println("res = " + res);
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+        int res = list.get(index1);
+          //IndexOutOfBoundsExceprion
+        System.out.println("result = " + res);
+    } catch (Exception e) {
+        System.out.println(e.getMessage());
+    }
+
+        System.out.println("The end");
+    }
+}
